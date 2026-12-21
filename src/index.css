@@ -14,3 +14,8 @@ body { @apply bg-obsidian text-ink font-body antialiased; }
 .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-mute; }
 .leaflet-container { background: #0B0D0F; font-family: inherit; }
 .bmj-pin { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; background: #D4AF37; transform: rotate(-45deg); border: 2px solid #0B0D0F; box-shadow: 0 0 0 2px rgba(212,175,55,.4); }
+
+/* Peta gelap tanpa API key: tile OSM standar + filter */
+.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6); }
+.leaflet-container .leaflet-control-attribution { background: rgba(20,23,28,.85); color: #A3A8B2; }
+.leaflet-container .leaflet-control-attribution a { color: #D4AF37; }

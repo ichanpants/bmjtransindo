@@ -12,8 +12,8 @@ export default function BranchMap() {
   useEffect(() => {
     if (tab !== 'leaflet' || !el.current) return
     const m = L.map(el.current, { scrollWheelZoom: false }).setView([-8.05, 113.74], 9)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 19,
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors', maxZoom: 19,
     }).addTo(m)
     const icon = L.divIcon({ className: '', html: '<div class="bmj-pin"></div>', iconSize: [22, 22], iconAnchor: [11, 22] })
     BRANCHES.forEach((b) => L.marker([b.lat, b.lng], { icon }).addTo(m).bindPopup(`<b>${b.name}</b><br/>${b.address}`))
