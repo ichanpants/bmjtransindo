@@ -1,3 +1,4 @@
+import { asset } from '../utils/asset'
 import { CalendarClock, MapPin, ShieldCheck, Clock, Sparkles, ThumbsUp } from 'lucide-react'
 import { BRANCHES } from '../data/locations'
 import type { BranchId, Schedule, ServiceMode } from '../types/booking'
@@ -19,7 +20,7 @@ export default function HeroBookingBar({ schedule, onChange }: Props) {
     <section id="top" className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.14),transparent_60%)]" />
       <div className="relative mx-auto max-w-6xl px-4 pb-8 pt-10 text-center md:pt-16">
-        <img src="/logo.png" alt="" className="mx-auto h-28 w-28 rounded-full shadow-[0_0_40px_rgba(212,175,55,0.25)] md:h-36 md:w-36" />
+        <img src={asset("logo.png")} alt="" className="mx-auto h-28 w-28 rounded-full shadow-[0_0_40px_rgba(212,175,55,0.25)] md:h-36 md:w-36" />
         <p className="mt-5 text-sm font-medium uppercase tracking-[0.25em] text-gold">Jember · Bondowoso</p>
         <h1 className="mt-2 font-display text-4xl font-bold leading-tight md:text-6xl">
           Rental Mobil <span className="text-gold">Lepas Kunci</span> & Driver
