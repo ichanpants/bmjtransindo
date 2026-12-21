@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { @apply bg-obsidian text-ink font-body antialiased; }
+.num { font-variant-numeric: tabular-nums; }
+.card { @apply bg-surface border border-gold rounded-2xl; }
+.btn-gold { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-4 py-3 font-semibold text-obsidian transition hover:bg-gold-hover active:scale-[.98] disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gold px-4 py-3 font-medium text-ink transition hover:bg-white/5; }
+.btn-wa { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-wa px-4 py-3 font-semibold text-obsidian transition hover:brightness-110 active:scale-[.98] disabled:opacity-50; }
+.field { @apply w-full rounded-xl border border-gold bg-obsidian px-3 py-3 text-ink placeholder:text-mute/60 focus:outline-none focus:ring-2 focus:ring-gold/60; }
+.label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-mute; }
+.leaflet-container { background: #0B0D0F; font-family: inherit; }
+.bmj-pin { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; background: #D4AF37; transform: rotate(-45deg); border: 2px solid #0B0D0F; box-shadow: 0 0 0 2px rgba(212,175,55,.4); }
