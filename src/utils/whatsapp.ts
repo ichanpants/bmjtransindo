@@ -36,7 +36,7 @@ export function buildMessage(o: OrderInfo): string {
   const branch = BRANCHES.find((b) => b.id === o.schedule.branch)
   const lines = o.estimate.lines.map((l, i) => `${i + 1}. ${l.item.name} (x${l.qty}) - ${formatRupiah(l.subtotal)}`)
   return [
-    'Halo Admin BMJ Transindo, saya ingin booking armada:',
+    'Halo Admin Bimo Joyo Transindo, saya ingin booking armada:',
     '',
     `ID Booking: ${o.id}`,
     `Cabang Ambil: ${branch?.name.replace('Cabang ', '')} (${branch?.address})`,

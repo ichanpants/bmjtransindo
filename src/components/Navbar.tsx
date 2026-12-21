@@ -8,9 +8,9 @@ export default function Navbar({ count, onOpen }: Props) {
     <header className="sticky top-0 z-40 border-b border-gold bg-obsidian/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
         <a href="#top" className="flex items-center gap-2.5">
-          <img src={asset("logo.png")} alt="Logo BMJ Transindo" className="h-10 w-10 rounded-full" />
+          <img src={asset("logo.png")} alt="Logo Bimo Joyo Transindo" className="h-10 w-10 rounded-full" />
           <span className="font-display text-lg font-bold leading-none">
-            BMJ <span className="text-gold">Transindo</span>
+            BIMO JOYO <span className="text-gold">TRANSINDO</span>
           </span>
         </a>
         <nav className="hidden gap-6 text-sm text-mute md:flex">

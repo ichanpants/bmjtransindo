@@ -45,7 +45,9 @@ export default function BranchMap() {
           {tab === 'leaflet'
             ? <div ref={el} className="h-80 w-full" />
             : <iframe title={`Peta ${b.name}`} className="h-80 w-full border-0" loading="lazy"
-                src={`https://maps.google.com/maps?q=${b.lat},${b.lng}&z=15&output=embed`} />}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(b.address)}&z=15&output=embed`} />}
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}`} target="_blank" rel="noopener noreferrer"
+            className="block border-t border-gold px-3 py-2 text-center text-sm text-gold hover:bg-white/5">Buka {b.name} di Google Maps ↗</a>
         </div>
       </div>
     </section>

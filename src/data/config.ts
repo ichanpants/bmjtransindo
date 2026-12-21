@@ -1,6 +1,6 @@
 /** Semua nomor, URL, dan parameter bisnis dipusatkan di src/data/ */
 export const BRAND = {
-  name: 'BMJ Transindo',
+  name: 'Bimo Joyo Transindo',
   fullName: 'Bimo Joyo Transindo',
   domain: 'https://bmjtransindo.biz.id',
   tagline: 'Rental Mobil Lepas Kunci & Driver',

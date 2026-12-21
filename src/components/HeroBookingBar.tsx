@@ -36,7 +36,7 @@ export default function HeroBookingBar({ schedule, onChange }: Props) {
           ))}
         </ul>
 
-        <div className="card mx-auto mt-8 grid max-w-4xl gap-3 p-4 text-left sm:grid-cols-2 lg:grid-cols-4">
+        <div className="card mx-auto mt-8 grid max-w-5xl gap-3 p-4 text-left sm:grid-cols-2 lg:grid-cols-[1fr_1.25fr_1.25fr_1fr]">
           <div>
             <label className="label" htmlFor="branch"><MapPin size={12} className="mr-1 inline" />Cabang Ambil</label>
             <select id="branch" className="field" value={schedule.branch} onChange={(e) => set('branch', e.target.value as BranchId)}>
