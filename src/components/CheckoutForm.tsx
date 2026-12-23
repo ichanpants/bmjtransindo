@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { MessageCircle } from 'lucide-react'
 import { APPS_SCRIPT_URL, PAYMENT_METHODS } from '../data/config'
 import type { Schedule } from '../types/booking'
-import type { Estimate } from '../utils/pricing'
+import type { Summary } from '../utils/pricing'
 import { buildMessage, makeBookingId, waUrl } from '../utils/whatsapp'
 
-interface Props { schedule: Schedule; estimate: Estimate; addons: string[]; onDone: () => void }
+interface Props { schedule: Schedule; summary: Summary; addons: string[]; onDone: () => void }
 
-export default function CheckoutForm({ schedule, estimate, addons, onDone }: Props) {
+export default function CheckoutForm({ schedule, summary, addons, onDone }: Props) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [payment, setPayment] = useState<string>(PAYMENT_METHODS[0])
@@ -15,15 +15,15 @@ export default function CheckoutForm({ schedule, estimate, addons, onDone }: Pro
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
-    const order = { id: makeBookingId(), schedule, estimate, addons, name, phone, payment, notes }
+    const order = { id: makeBookingId(), schedule, summary, addons, name, phone, payment, notes }
     const text = buildMessage(order)
     // Buka WA dulu (sinkron dengan klik) agar tidak diblokir popup blocker
     window.open(waUrl(text), '_blank', 'noopener')
     if (APPS_SCRIPT_URL) {
       const payload = {
         id: order.id, status: 'Baru', cabang: schedule.branch, ambil: schedule.pickup, kembali: schedule.dropoff,
-        mode: schedule.mode, hari: estimate.days, unit: estimate.lines.map((l) => ({ id: l.item.id, nama: l.item.name, qty: l.qty })),
-        addons, total: estimate.total, dp: estimate.dp, nama: name, wa: phone, pembayaran: payment, catatan: notes,
+        mode: schedule.mode, hari: summary.days, unit: summary.lines.map((l) => ({ id: l.item.id, nama: l.item.name, qty: l.qty })),
+        addons, nama: name, wa: phone, pembayaran: payment, catatan: notes,
       }
       // text/plain agar tidak memicu preflight CORS pada Apps Script
       fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).catch(() => undefined)

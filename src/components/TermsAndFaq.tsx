@@ -1,8 +1,8 @@
 const items = [
   ['Apa itu Lepas Kunci?', 'Anda mengemudi sendiri. Verifikasi identitas dan dokumen dilakukan admin via WhatsApp setelah unit dikonfirmasi. Tidak ada upload KTP/SIM di website.'],
-  ['Apakah harga di web sudah pasti?', 'Harga adalah estimasi tarif dasar per 24 jam. Status booking selalu "Menunggu Cek Unit" sampai admin mengonfirmasi ketersediaan.'],
+  ['Berapa harga sewanya?', 'Harga bisa berubah saat peak season atau musim tertentu. Tekan "Tanya Harga" atau kirim Daftar Booking, admin akan menginformasikan harga terbaru via WhatsApp.'],
   ['Apa yang belum termasuk?', 'BBM, tol, dan parkir tidak termasuk kecuali disebutkan admin. Biaya sopir, overtime, dan drop-off luar kota dikonfirmasi admin.'],
-  ['Bagaimana kebijakan DP?', 'Estimasi DP 30% dari total, via Transfer Bank atau QRIS. TODO: konfirmasi aturan pengembalian/reschedule dari owner.'],
+  ['Bagaimana kebijakan DP?', 'Nominal DP diinformasikan admin, dibayar via Transfer Bank atau QRIS. TODO: konfirmasi aturan pengembalian/reschedule dari owner.'],
   ['Hiace bisa lepas kunci?', 'Tidak. Toyota Hiace wajib dengan sopir.'],
 ]
 

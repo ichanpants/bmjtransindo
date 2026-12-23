@@ -13,5 +13,4 @@ export const ADMIN_WA_DISPLAY = '0822-3222-9985'
 // TODO: isi URL Web App Google Apps Script setelah deploy (lihat apps-script/Code.gs)
 export const APPS_SCRIPT_URL = ''
 
-export const DP_PERCENT = 0.3
 export const PAYMENT_METHODS = ['Transfer Bank', 'QRIS'] as const

@@ -6,7 +6,6 @@ export interface FleetItem {
   name: string
   category: 'city-car' | 'mpv' | 'travel'
   seats: number
-  dailyRate: number
   image?: string
   /** Mode layanan yang tersedia untuk unit ini */
   modes: ServiceMode[]
@@ -34,9 +33,6 @@ export interface AddonConfig {
   id: 'sopir' | 'overtime' | 'dropoff'
   label: string
   description: string
-  /** null = harga belum diberikan owner, ditampilkan "Tanya admin" */
-  price: number | null
-  unit: string
 }
 
 export interface Schedule {

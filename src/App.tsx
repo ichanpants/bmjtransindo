@@ -45,7 +45,7 @@ export default function App() {
         <HeroBookingBar schedule={schedule} onChange={changeSchedule} />
         <section id="armada" className="mx-auto max-w-6xl px-4 py-12">
           <h2 className="font-display text-3xl font-bold">Pilih <span className="text-gold">Armada</span></h2>
-          <p className="mt-1 text-sm text-mute">Harga per 24 jam, mulai dari. Bisa booking lebih dari satu unit sekaligus.</p>
+          <p className="mt-1 text-sm text-mute">Tanya harga terbaru langsung ke admin. Bisa booking lebih dari satu unit sekaligus.</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FLEET.map((f) => <FleetCard key={f.id} item={f} mode={schedule.mode} onAdd={() => add(f.id)} onDetail={() => setDetail(f)} />)}
           </div>

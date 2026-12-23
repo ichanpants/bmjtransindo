@@ -20,9 +20,9 @@ function doPost(e) {
   var clash = hasClash_(sh, p);
   var id = nextId_(sh);
   sh.appendRow([id, new Date(), 'Baru', p.cabang, p.ambil, p.kembali, p.mode, p.hari, units,
-    (p.addons || []).join(', '), p.total, p.dp, p.nama, "'" + p.wa, p.pembayaran, p.catatan, clash ? 'CEK BENTROK' : '']);
+    (p.addons || []).join(', '), '', '', p.nama, "'" + p.wa, p.pembayaran, p.catatan, clash ? 'CEK BENTROK' : '']);
   MailApp.sendEmail(ADMIN_EMAIL, 'Booking baru ' + id + (clash ? ' (BENTROK?)' : ''),
-    'Nama: ' + p.nama + '\nWA: ' + p.wa + '\nJadwal: ' + p.ambil + ' - ' + p.kembali + '\nUnit: ' + units + '\nTotal: ' + p.total);
+    'Nama: ' + p.nama + '\nWA: ' + p.wa + '\nJadwal: ' + p.ambil + ' - ' + p.kembali + '\nUnit: ' + units);
   return ContentService.createTextOutput(JSON.stringify({ ok: true, id: id })).setMimeType(ContentService.MimeType.JSON);
 }
 

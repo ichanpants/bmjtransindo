@@ -56,6 +56,8 @@ Hindari hitam murni (`#000000`) + kuning emas terang (`#FFD700`) agar nyaman dib
 
 ## 4. Data Armada & Aturan Harga (Sementara)
 
+> **Keputusan klien (Des 2026), menggantikan aturan harga di bawah:** harga TIDAK dicantumkan di website maupun pesan WhatsApp (termasuk estimasi total/DP). Pelanggan diarahkan bertanya ke admin karena harga berubah saat peak season.
+
 Diadaptasi dari lampiran WhatsApp owner. **Semua harga wajib disertai label eksplisit** `"/ 24 jam · Mulai dari"` serta badge mode layanan agar tidak terjadi salah ekspektasi di WA.
 
 | ID | Nama Resmi | Kategori | Tarif Dasar (Rp/hari) | Catatan / `TODO` Konfirmasi Owner |

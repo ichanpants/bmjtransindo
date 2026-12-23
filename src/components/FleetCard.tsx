@@ -1,7 +1,7 @@
-import { Car, Plus, Users } from 'lucide-react'
+import { Car, MessageCircle, Plus, Users } from 'lucide-react'
 import { CATEGORY_LABEL } from '../data/fleet'
 import type { FleetItem, ServiceMode } from '../types/booking'
-import { formatRupiah } from '../utils/pricing'
+import { askPriceUrl } from '../utils/whatsapp'
 
 interface Props { item: FleetItem; mode: ServiceMode; onAdd: () => void; onDetail: () => void }
 
@@ -22,12 +22,8 @@ export default function FleetCard({ item, mode, onAdd, onDetail }: Props) {
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="font-display text-xl font-semibold">{item.name}</h3>
         <p className="flex items-center gap-1 text-sm text-mute"><Users size={14} /> {item.seats} seat · {item.modes.length > 1 ? 'Lepas Kunci / Dengan Sopir' : 'Dengan Sopir'}</p>
-        <div className="mt-auto flex items-end justify-between gap-2 pt-2">
-          <div>
-            <p className="text-xs text-mute">Mulai dari</p>
-            <p className="num font-display text-xl font-bold text-gold">{formatRupiah(item.dailyRate)}</p>
-            <p className="text-xs text-mute">/ 24 jam</p>
-          </div>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+          <a href={askPriceUrl(item.name)} target="_blank" rel="noopener" className="btn-ghost !px-3 !py-2.5 text-sm text-gold"><MessageCircle size={16} /> Tanya Harga</a>
           <button onClick={onAdd} disabled={!supported} className="btn-gold !px-3 !py-2.5 text-sm"><Plus size={16} /> Booking</button>
         </div>
       </div>

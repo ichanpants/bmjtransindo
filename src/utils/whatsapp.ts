@@ -1,8 +1,7 @@
-import { ADMIN_WA, DP_PERCENT } from '../data/config'
+import { ADMIN_WA } from '../data/config'
 import { BRANCHES } from '../data/locations'
 import type { Schedule } from '../types/booking'
-import type { Estimate } from './pricing'
-import { formatRupiah } from './pricing'
+import type { Summary } from './pricing'
 
 const fmtDate = (v: string): string => {
   const d = new Date(v)
@@ -24,7 +23,7 @@ export function makeBookingId(): string {
 export interface OrderInfo {
   id: string
   schedule: Schedule
-  estimate: Estimate
+  summary: Summary
   addons: string[]
   name: string
   phone: string
@@ -34,28 +33,29 @@ export interface OrderInfo {
 
 export function buildMessage(o: OrderInfo): string {
   const branch = BRANCHES.find((b) => b.id === o.schedule.branch)
-  const lines = o.estimate.lines.map((l, i) => `${i + 1}. ${l.item.name} (x${l.qty}) - ${formatRupiah(l.subtotal)}`)
+  const lines = o.summary.lines.map((l, i) => `${i + 1}. ${l.item.name} (x${l.qty})`)
   return [
     'Halo Admin Bimo Joyo Transindo, saya ingin booking armada:',
     '',
     `ID Booking: ${o.id}`,
     `Cabang Ambil: ${branch?.name.replace('Cabang ', '')} (${branch?.address})`,
-    `Jadwal: ${fmtDate(o.schedule.pickup)} - ${fmtDate(o.schedule.dropoff)} [${o.estimate.days} Hari]`,
+    `Jadwal: ${fmtDate(o.schedule.pickup)} - ${fmtDate(o.schedule.dropoff)} [${o.summary.days} Hari]`,
     `Layanan: ${o.schedule.mode === 'dengan-sopir' ? 'Dengan Sopir' : 'Lepas Kunci'}`,
-    ...(o.addons.length ? [`Tambahan: ${o.addons.join(', ')} (harga dikonfirmasi admin)`] : []),
+    ...(o.addons.length ? [`Tambahan: ${o.addons.join(', ')}`] : []),
     '',
     'Daftar Unit:',
     ...lines,
     '',
-    `Estimasi Total: ${formatRupiah(o.estimate.total)} (Belum termasuk BBM/Tol/Parkir jika ada)`,
-    `Estimasi DP (${Math.round(DP_PERCENT * 100)}%): ${formatRupiah(o.estimate.dp)}`,
-    `Metode Pembayaran: ${o.payment}`,
+    `Metode Pembayaran DP: ${o.payment}`,
     '',
     `Nama: ${o.name}`,
     `No. WA: ${o.phone}`,
     `Rute / Catatan: ${o.notes || '-'}`,
-    'Mohon info ketersediaan unitnya. Terima kasih!',
+    'Mohon info harga dan ketersediaan unitnya. Terima kasih!',
   ].join('\n')
 }
 
 export const waUrl = (text: string): string => `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}`
+
+/** Pesan singkat untuk tombol "Tanya Harga" per unit. */
+export const askPriceUrl = (unit: string): string => waUrl(`Halo Admin Bimo Joyo Transindo, saya mau tanya harga sewa ${unit}. Terima kasih!`)

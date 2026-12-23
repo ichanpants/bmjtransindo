@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { Minus, Plus, Trash2, X } from 'lucide-react'
 import { ADDONS } from '../data/addons'
-import { DP_PERCENT } from '../data/config'
 import { BRANCHES } from '../data/locations'
 import type { BookingItem, Schedule } from '../types/booking'
-import { calcDays, estimate, formatRupiah, getFleet } from '../utils/pricing'
+import { calcDays, getFleet, summarize } from '../utils/pricing'
 import CheckoutForm from './CheckoutForm'
 
 interface Props {
@@ -22,7 +21,7 @@ interface Props {
 export default function BookingDrawer(p: Props) {
   const [step, setStep] = useState<'cart' | 'checkout'>('cart')
   const days = calcDays(p.schedule.pickup, p.schedule.dropoff)
-  const est = estimate(p.items, days, p.addons)
+  const summary = summarize(p.items, days)
   const branch = BRANCHES.find((b) => b.id === p.schedule.branch)
   const close = () => { setStep('cart'); p.onClose() }
 
@@ -53,7 +52,7 @@ export default function BookingDrawer(p: Props) {
                   <div key={it.fleetId} className="flex items-center gap-3 rounded-xl border border-gold p-3">
                     <div className="flex-1">
                       <p className="font-semibold">{f.name}</p>
-                      <p className="num text-sm text-gold">{formatRupiah(f.dailyRate)} <span className="text-mute">/ 24 jam</span></p>
+                      <p className="text-sm text-mute">Harga dikonfirmasi admin</p>
                     </div>
                     <div className="flex items-center gap-1">
                       <button className="rounded-lg border border-gold p-1.5" onClick={() => p.onQty(it.fleetId, -1)} aria-label="Kurangi"><Minus size={14} /></button>
@@ -65,28 +64,25 @@ export default function BookingDrawer(p: Props) {
                 )
               })}
               <div>
-                <p className="label">Add-on (harga dikonfirmasi admin)</p>
+                <p className="label">Add-on</p>
                 <div className="space-y-2">
                   {ADDONS.map((a) => (
                     <label key={a.id} className="flex cursor-pointer items-center gap-3 rounded-xl border border-gold p-3 text-sm">
                       <input type="checkbox" className="h-4 w-4 accent-[#D4AF37]" checked={p.addons.includes(a.id)} onChange={() => p.onToggleAddon(a.id)} />
                       <span className="flex-1"><b>{a.label}</b><br /><span className="text-mute">{a.description}</span></span>
-                      <span className="num text-xs text-mute">{a.price === null ? 'Tanya admin' : `${formatRupiah(a.price)}/${a.unit}`}</span>
                     </label>
                   ))}
                 </div>
               </div>
             </>
           ) : (
-            <CheckoutForm schedule={p.schedule} estimate={est} addons={p.addons} onDone={() => { setStep('cart'); p.onDone() }} />
+            <CheckoutForm schedule={p.schedule} summary={summary} addons={p.addons} onDone={() => { setStep('cart'); p.onDone() }} />
           )}
         </div>
 
         {p.items.length > 0 && (
           <div className="space-y-2 border-t border-gold p-4">
-            <div className="num flex justify-between text-sm"><span className="text-mute">Estimasi Total</span><b className="text-xl text-gold">{formatRupiah(est.total)}</b></div>
-            <div className="num flex justify-between text-sm"><span className="text-mute">Estimasi DP ({Math.round(DP_PERCENT * 100)}%)</span><span>{formatRupiah(est.dp)}</span></div>
-            <p className="text-xs text-mute">Estimasi, bukan konfirmasi. Status: <b>Menunggu Cek Unit</b>. Belum termasuk BBM/Tol/Parkir.{est.pendingAddons.length > 0 && ` Add-on ${est.pendingAddons.join(', ')} belum dihitung.`}</p>
+            <p className="text-xs text-mute">Harga dapat berubah saat peak season / musim tertentu, jadi admin yang menginformasikan lewat WhatsApp. Status: <b>Menunggu Cek Unit</b>.</p>
             {step === 'cart'
               ? <button className="btn-gold w-full" disabled={days === 0} onClick={() => setStep('checkout')}>Lanjut ke Data Penyewa</button>
               : <button className="btn-ghost w-full" onClick={() => setStep('cart')}>Kembali</button>}
