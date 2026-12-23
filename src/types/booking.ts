@@ -7,6 +7,8 @@ export interface FleetItem {
   category: 'city-car' | 'mpv' | 'travel'
   seats: number
   image?: string
+  /** true = foto unit asli milik owner (bukan ilustrasi) */
+  realPhoto?: boolean
   /** Mode layanan yang tersedia untuk unit ini */
   modes: ServiceMode[]
   /** TODO konfirmasi owner */

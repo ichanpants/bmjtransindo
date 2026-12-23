@@ -29,6 +29,8 @@ export default function App() {
   const count = useMemo(() => items.reduce((s, i) => s + i.qty, 0), [items])
 
   const add = (id: string) => {
+    // Unit wajib sopir (Hiace): otomatis pindah ke mode Dengan Sopir
+    if (!FLEET.find((f) => f.id === id)?.modes.includes(schedule.mode)) setSchedule((s) => ({ ...s, mode: 'dengan-sopir' }))
     setItems((cur) => cur.some((i) => i.fleetId === id) ? cur.map((i) => i.fleetId === id ? { ...i, qty: i.qty + 1 } : i) : [...cur, { fleetId: id, qty: 1 }])
     setDrawer(true)
   }

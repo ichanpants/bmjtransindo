@@ -18,14 +18,18 @@ export default function HeroBookingBar({ schedule, onChange }: Props) {
   const days = calcDays(schedule.pickup, schedule.dropoff)
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.14),transparent_60%)]" />
+      {/* Foto garasi asli sebagai latar; gradasi gelap menjaga teks tetap terbaca */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] md:h-full">
+        <img src={asset('garasi.jpg')} alt="" className="h-full w-full object-cover object-center" />
+        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/75 via-obsidian/65 to-obsidian" />
+      </div>
       <div className="relative mx-auto max-w-6xl px-4 pb-8 pt-10 text-center md:pt-16">
         <img src={asset("logo.png")} alt="" className="mx-auto h-28 w-28 rounded-full shadow-[0_0_40px_rgba(212,175,55,0.25)] md:h-36 md:w-36" />
         <p className="mt-5 text-sm font-medium uppercase tracking-[0.25em] text-gold">Jember · Bondowoso</p>
         <h1 className="mt-2 font-display text-4xl font-bold leading-tight md:text-6xl">
           Rental Mobil <span className="text-gold">Lepas Kunci</span> & Driver
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-mute">
+        <p className="mx-auto mt-3 max-w-xl text-ink/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">
           Pilih jadwal, tambahkan unit ke Daftar Booking, lalu kirim ke admin via WhatsApp. Cepat, rapi, tanpa ribet.
         </p>
         <ul className="mx-auto mt-5 flex max-w-2xl flex-wrap justify-center gap-2">
