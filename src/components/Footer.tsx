@@ -29,6 +29,10 @@ export default function Footer() {
         </ul>
       </details>
       <p className="mt-8 text-center text-xs text-mute">© {new Date().getFullYear()} Bimo Joyo Transindo · rental mobil Jember · sewa mobil Bondowoso · sewa Hiace Jember Bondowoso</p>
+      <p className="mt-2 text-center text-[11px] text-mute/60">
+        Mau website seperti ini?{' '}
+        <a href="https://ichanz.web.id" target="_blank" rel="noopener" className="underline underline-offset-2 transition hover:text-gold">Hubungi ichanz.web.id</a>
+      </p>
     </footer>
   )
 }
